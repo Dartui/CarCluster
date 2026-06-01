@@ -129,6 +129,8 @@ class GameState {
   uint8_t driveMode = 3;                             // Current drive mode for BMW: 1= Traction, 2= Comfort+, 4= Sport, 5= Sport+, 6= DSC off, 7= Eco pro 
   bool absLight = false;                             // Shows ABS Signal on dashboard
   bool batteryLight = false;                         // Show Battery Warning.
+  bool dpfLight = false;                             // Diesel Particulate Filter warning (VW MQB)
+  bool dpfRegenerating = false;                      // MFA text "DPF regeneration in progress" (VW MQB)
 
   // Other stuff
   int buttonEventToProcess = 0;                      // Certain clusters have buttons that can perform actions. Set this to activate them - values are cluster dependent

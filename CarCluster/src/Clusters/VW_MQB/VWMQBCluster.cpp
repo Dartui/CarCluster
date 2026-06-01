@@ -120,6 +120,7 @@ void VWMQBCluster::updateWithGame(GameState& game) {
     sendOtherLights();
     sendDoorStatus(game.doorOpen);
     sendOutdoorTemperature(game.outdoorTemperature);
+    sendMotor26(game.dpfLight, game.dpfRegenerating);
 
     if (game.buttonEventToProcess != 0) {
       sendSteeringWheelControls(game.buttonEventToProcess + 3);
@@ -519,6 +520,20 @@ void VWMQBCluster::sendOutdoorTemperature(int temperature) {
   outdoorTempBuff[0] = (50 + temperature) << 1; // Bit shift 1 to the left since 0.5 is the first bit
 
   CAN.sendMsgBuf(OUTDOOR_TEMP_ID, 0, 8, outdoorTempBuff);
+}
+
+void VWMQBCluster::sendMotor26(boolean dpfLight, boolean dpfRegenerating) {
+  // Motor_26 (0x3C7) - DPF / particulate filter indicators
+  // bit 41 (byte 5 bit 1) = MO_Text_Partikelfil_Reg (regeneration in progress)
+  // bit 51 (byte 6 bit 3) = MO_Partikel_Lampe (DPF warning light)
+  // NOTE: CRC kennung table for Motor_26 not available - sending without valid CRC.
+  // If cluster ignores the frame, try ID 0x3CF (per opendbc DBC) or compute CRC from a real-car sniff.
+  motor26Buf[5] = (motor26Buf[5] & ~0x02) | (dpfRegenerating ? 0x02 : 0x00);
+  motor26Buf[6] = (motor26Buf[6] & ~0x08) | (dpfLight ? 0x08 : 0x00);
+
+  motor26Buf[1] = (motor26Buf[1] & 0xF0) | seq;
+
+  CAN.sendMsgBuf(MOTOR_26_ID, 0, 8, motor26Buf);
 }
 
 void VWMQBCluster::updateTestBuffer(uint8_t val0, uint8_t val1, uint8_t val2, uint8_t val3, uint8_t val4, uint8_t val5, uint8_t val6, uint8_t val7) {

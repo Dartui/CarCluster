@@ -35,6 +35,8 @@ void WebDashboard::getState(struct state *data) {
   strcpy(data->drive_mode, mapGenericDriveModeToLocalDriveMode(gameState.driveMode));
   data->outdoor_temp = gameState.outdoorTemperature;
   data->indicators_blink = gameState.turningIndicatorsBlinking;
+  data->dpf_light = gameState.dpfLight;
+  data->dpf_regenerating = gameState.dpfRegenerating;
 }
 
 void WebDashboard::setState(struct state *data) {
@@ -58,6 +60,8 @@ void WebDashboard::setState(struct state *data) {
   gameState.driveMode = mapLocalDriveModeToGenericDriveMode(data->drive_mode);
   gameState.outdoorTemperature = data->outdoor_temp;
   gameState.turningIndicatorsBlinking = data->indicators_blink;
+  gameState.dpfLight = data->dpf_light;
+  gameState.dpfRegenerating = data->dpf_regenerating;
 }
 
 void WebDashboard::steeringWheelAction(struct mg_str params) {

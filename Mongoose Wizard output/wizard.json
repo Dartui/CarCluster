@@ -41,6 +41,8 @@
         "dsc": {"type": "bool", "value": false}, 
         "abs": {"type": "bool", "value": false}, 
         "handbrake": {"type": "bool", "value": false}, 
+        "dpf_light": {"type": "bool", "value": false}, 
+        "dpf_regenerating": {"type": "bool", "value": false}, 
         "ignition": {"type": "bool", "value": true}, 
         "indicators_blink": {"type": "bool", "value": false}, 
         "drive_mode": {"type": "string", "value": "Comfort", "size": 10}
@@ -176,6 +178,14 @@
                       {"classes": "container", "css": "justify-content: space-between;\ngap: 0.5rem;\nflex-wrap: wrap;", "layout": [
                           {"format": "Handbrake"},
                           {"type": "toggle", "ref": "state.handbrake", "autosave": true}
+                        ]},
+                      {"classes": "container", "css": "justify-content: space-between;\ngap: 0.5rem;\nflex-wrap: wrap;", "layout": [
+                          {"format": "DPF light"},
+                          {"type": "toggle", "ref": "state.dpf_light", "autosave": true}
+                        ]},
+                      {"classes": "container", "css": "justify-content: space-between;\ngap: 0.5rem;\nflex-wrap: wrap;", "layout": [
+                          {"format": "DPF regeneration"},
+                          {"type": "toggle", "ref": "state.dpf_regenerating", "autosave": true}
                         ]}
                     ]},
                   {"classes": "panel", "css": "flex-grow: 1;\nflex-basis: 0 0 auto;", "layout": [
