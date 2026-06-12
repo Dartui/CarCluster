@@ -114,7 +114,7 @@ class VWMQBCluster: public Cluster {
                   motor09Buf[8] = { 0xB8, 0xFD, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0xC1 },
                   motor14Buf[8] = { 0x00, 0x30, 0xE7, 0x51, 0x88, 0xC0, 0x0C, 0x00 },
                   motor18Buf[8] = { 0x00, 0x00, 0x00, 0x00, 0xFE, 0x00, 0x00, 0x80 },
-                  motor26Buf[8] = { 0xFD, 0x10, 0x28, 0x00, 0x00, 0x40, 0x80, 0x00 },
+                  motor26Buf[8] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, // zeroed: default seeded WIV/oil bits triggered phantom coolant warning
                   mfswBuf[4] = { 0x00, 0x00, 0x00, 0x40 },
                   motorCode01Buf[8] = { 0x00, 0x00, 0x00, 0xE8, 0x03, 0x00, 0x00, 0x08 }, // byte 7 bit 3 = MO_DPF_verbaut
                   blinkerBuff[8] = { 0x00, 0x00, 0x04, 0x14, 0x0A, 0xFC, 0x00, 0x00 },
@@ -146,7 +146,7 @@ class VWMQBCluster: public Cluster {
     void sendDoorStatus(boolean doorOpen);
     void sendOutdoorTemperature(int temperature);
     void sendOtherLights();
-    void sendMotor26(boolean dpfLight, boolean dpfRegenerating);
+    void sendMotor26(boolean dpfLight);
     
     void setFuel(GameState& game);
     uint8_t mapGenericGearToLocalGear(GearState inputGear);

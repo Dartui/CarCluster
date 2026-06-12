@@ -43,5 +43,4 @@ void SimhubGame::decodeSerialData(JsonDocument& doc) {
   gameState.absLight = doc["abs"];
   gameState.offroadLight = doc["tra"];
   gameState.dpfLight = doc["dpf"];
-  gameState.dpfRegenerating = doc["dpr"];
 }

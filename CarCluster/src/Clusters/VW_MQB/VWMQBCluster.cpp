@@ -120,7 +120,7 @@ void VWMQBCluster::updateWithGame(GameState& game) {
     sendOtherLights();
     sendDoorStatus(game.doorOpen);
     sendOutdoorTemperature(game.outdoorTemperature);
-    sendMotor26(game.dpfLight, game.dpfRegenerating);
+    sendMotor26(game.dpfLight);
 
     if (game.buttonEventToProcess != 0) {
       sendSteeringWheelControls(game.buttonEventToProcess + 3);
@@ -522,16 +522,14 @@ void VWMQBCluster::sendOutdoorTemperature(int temperature) {
   CAN.sendMsgBuf(OUTDOOR_TEMP_ID, 0, 8, outdoorTempBuff);
 }
 
-void VWMQBCluster::sendMotor26(boolean dpfLight, boolean dpfRegenerating) {
+void VWMQBCluster::sendMotor26(boolean dpfLight) {
   // Motor_26 (0x3C7) - DPF / particulate filter indicators
-  // bit 41 (byte 5 bit 1) = MO_Text_Partikelfil_Reg (regeneration in progress)
-  // bit 51 (byte 6 bit 3) = MO_Partikel_Lampe (DPF warning light)
-  // NOTE: CRC kennung table for Motor_26 not available - sending without valid CRC.
-  // If cluster ignores the frame, try ID 0x3CF (per opendbc DBC) or compute CRC from a real-car sniff.
-  motor26Buf[5] = (motor26Buf[5] & ~0x02) | (dpfRegenerating ? 0x02 : 0x00);
+  // bit 41 (byte 5 bit 1) = MO_Text_Partikelfil_Reg  -> MFA message + screen icon (Golf 7 shows this)
+  // bit 51 (byte 6 bit 3) = MO_Partikel_Lampe         -> dedicated DPF tell-tale (absent on Golf 7)
+  // Single dpfLight flag drives BOTH bits. Payload is zeroed (see header); per opendbc
+  // Motor_26 has no CRC/counter, so no checksum is needed.
+  motor26Buf[5] = (motor26Buf[5] & ~0x02) | (dpfLight ? 0x02 : 0x00);
   motor26Buf[6] = (motor26Buf[6] & ~0x08) | (dpfLight ? 0x08 : 0x00);
-
-  motor26Buf[1] = (motor26Buf[1] & 0xF0) | seq;
 
   CAN.sendMsgBuf(MOTOR_26_ID, 0, 8, motor26Buf);
 }

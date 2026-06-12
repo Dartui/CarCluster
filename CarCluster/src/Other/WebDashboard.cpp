@@ -36,7 +36,6 @@ void WebDashboard::getState(struct state *data) {
   data->outdoor_temp = gameState.outdoorTemperature;
   data->indicators_blink = gameState.turningIndicatorsBlinking;
   data->dpf_light = gameState.dpfLight;
-  data->dpf_regenerating = gameState.dpfRegenerating;
 }
 
 void WebDashboard::setState(struct state *data) {
@@ -61,7 +60,6 @@ void WebDashboard::setState(struct state *data) {
   gameState.outdoorTemperature = data->outdoor_temp;
   gameState.turningIndicatorsBlinking = data->indicators_blink;
   gameState.dpfLight = data->dpf_light;
-  gameState.dpfRegenerating = data->dpf_regenerating;
 }
 
 void WebDashboard::steeringWheelAction(struct mg_str params) {
